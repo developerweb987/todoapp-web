@@ -1,0 +1,70 @@
+# API Contract: Todo Chatbot Service
+
+## Overview
+REST API for AI-powered todo management chatbot with natural language processing and MCP tool integration.
+
+## Base URL
+`/api/v1`
+
+## Authentication
+Bearer token authentication using Better Auth
+
+## Endpoints
+
+### POST /{user_id}/chat
+Process natural language input and return AI response with potential tool calls
+
+#### Request
+```json
+{
+  "conversation_id": "optional string",
+  "message": "string, required"
+}
+```
+
+#### Response
+```json
+{
+  "conversation_id": "string",
+  "response": "string",
+  "tool_calls": [
+    {
+      "name": "string",
+      "arguments": "object"
+    }
+  ]
+}
+```
+
+#### Error Responses
+- `400 Bad Request`: Invalid input format
+- `401 Unauthorized`: Missing or invalid authentication
+- `403 Forbidden`: User attempting to access another user's data
+- `500 Internal Server Error`: Server-side processing error
+
+## MCP Tool Contracts
+
+### add_task
+Add a new task to the user's todo list
+- Parameters: `{"title": "string", "description": "string"}`
+- Returns: `{"task_id": "string", "success": "boolean"}`
+
+### list_tasks
+Retrieve all tasks for the user
+- Parameters: `{}`
+- Returns: `{"tasks": [{"id": "string", "title": "string", "completed": "boolean"}]}`
+
+### complete_task
+Mark a task as completed
+- Parameters: `{"task_id": "string"}`
+- Returns: `{"success": "boolean", "task_id": "string"}`
+
+### delete_task
+Remove a task from the list
+- Parameters: `{"task_id": "string"}`
+- Returns: `{"success": "boolean", "task_id": "string"}`
+
+### update_task
+Modify an existing task
+- Parameters: `{"task_id": "string", "title": "string", "description": "string", "completed": "boolean"}`
+- Returns: `{"success": "boolean", "task_id": "string"}`

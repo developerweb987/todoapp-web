@@ -19,10 +19,11 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
 # Virtual Environment
+.venv/
 venv/
-env/
 ENV/
 
 # IDE
@@ -30,23 +31,45 @@ ENV/
 .idea/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
-
-# Logs
-*.log
 
 # Environment variables
 .env
 .env.local
-.env.backup
+.env.*.local
 
-# Coverage
-.coverage
-htmlcov/
-.coverage.*
+# Logs
+*.log
+logs/
 
-# Pytest
-.pytest_cache/
+# Backend
+backend/__pycache__/
+backend/venv/
+backend/env/
+backend/.env
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production
+frontend/.env.development
+
+# Database
+*.db
+*.db-journal
+todo_app.db
+todo_app_local.db
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

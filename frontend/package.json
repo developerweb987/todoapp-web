@@ -1,0 +1,30 @@
+{
+  "name": "todo-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.0.18",
+    "@openai/chatkit": "^1.0.0",
+    "@types/node": "^20.10.3",
+    "@types/react": "^18.2.42",
+    "autoprefixer": "^10.4.16",
+    "axios": "^1.6.0",
+    "better-auth": "^1.4.13",
+    "next": "^14.0.3",
+    "postcss": "^8.4.32",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.3.6",
+    "typescript": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/react-dom": "^18.2.17",
+    "eslint-config-next": "^14.0.3"
+  }
+}
